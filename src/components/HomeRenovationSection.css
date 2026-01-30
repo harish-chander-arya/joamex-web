@@ -1,0 +1,255 @@
+.home-renovation-section {
+    width: 100%;
+    padding: 40px 20px;
+    background: #f8f9fa;
+}
+
+.home-renovation-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.home-renovation-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+
+.renovation-card {
+    background: #fff;
+    padding: 0;
+    border-radius: 12px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.renovation-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.renovation-image {
+    width: 100%;
+    height: 120px;
+    overflow: hidden;
+}
+
+.renovation-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.renovation-card:hover .renovation-image img {
+    transform: scale(1.1);
+}
+
+.renovation-icon {
+    width: 64px;
+    height: 64px;
+    margin: 12px auto;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
+
+.renovation-card p {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+    padding: 0 16px 16px;
+    line-height: 1.4;
+}
+
+/* Subcategory Modal */
+.subcategory-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+    backdrop-filter: blur(4px);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.subcategory-modal {
+    background: white;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    padding: 24px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #1a1a1a;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.modal-icon {
+    font-size: 2rem;
+    display: inline-block;
+}
+
+.close-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    color: #666;
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+    background: #f0f0f0;
+    color: #000;
+    transform: rotate(90deg);
+}
+
+.modal-content {
+    padding: 24px;
+    max-height: calc(80vh - 100px);
+    overflow-y: auto;
+}
+
+.modal-subtitle {
+    margin: 0 0 16px 0;
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.subcategory-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.subcategory-item {
+    padding: 16px 20px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 2px solid transparent;
+}
+
+.subcategory-item:hover {
+    background: linear-gradient(135deg, #00D9A5 0%, #00b88f 100%);
+    color: white;
+    transform: translateX(8px);
+    border-color: #00D9A5;
+    box-shadow: 0 4px 12px rgba(0, 217, 165, 0.3);
+}
+
+.subcategory-name {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.arrow {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+.subcategory-item:hover .arrow {
+    transform: translateX(4px);
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .home-renovation-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .home-renovation-section {
+        padding: 24px 12px;
+    }
+
+    .home-renovation-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .renovation-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+    }
+
+    .subcategory-modal {
+        width: 95%;
+        max-height: 90vh;
+    }
+
+    .modal-header h3 {
+        font-size: 1.2rem;
+    }
+
+    .modal-content {
+        padding: 16px;
+    }
+
+    .subcategory-item {
+        padding: 12px 16px;
+    }
+}
