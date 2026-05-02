@@ -20,7 +20,7 @@ export default function PlumberPage() {
       title: 'Bathroom Plumbing',
       price: 499,
       options: 4,
-      image: 'https://images.unsplash.com/photo-1621905252507-b35a83013b0b?w=200&h=200&fit=crop',
+      image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=200&h=200&fit=crop',
       points: [
         'Flush repair',
         'Blockage removal',

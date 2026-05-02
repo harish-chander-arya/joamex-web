@@ -1,8 +1,8 @@
-import { NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
-import { otpStore } from '@/lib/store';
-import connectToDatabase from '@/lib/db';
-import Admin from '@/models/Admin';
+import { NextResponse } from "next/server";
+import nodemailer from "nodemailer";
+import { otpStore } from "@/lib/store";
+import connectToDatabase from "@/lib/db";
+import Admin from "@/models/Admin";
 
 export async function POST(request) {
   try {
@@ -10,8 +10,8 @@ export async function POST(request) {
 
     if (!email || !phone || !fullName) {
       return NextResponse.json(
-        { error: 'All fields are required' },
-        { status: 400 }
+        { error: "All fields are required" },
+        { status: 400 },
       );
     }
 
@@ -19,25 +19,31 @@ export async function POST(request) {
     await connectToDatabase();
     const existingAdmin = await Admin.findOne({ email });
 
-    if (type === 'signup') {
+    if (type === "signup") {
       if (existingAdmin) {
         return NextResponse.json(
-          { error: 'Admin already exists with this email. Please log in.' },
-          { status: 400 }
+          { error: "Admin already exists with this email. Please log in." },
+          { status: 400 },
         );
       }
     } else {
       // Login flow: Check if admin exists
       if (!existingAdmin) {
         return NextResponse.json(
-          { error: 'No admin account found with this email. Please sign up first.' },
-          { status: 404 }
+          {
+            error:
+              "No admin account found with this email. Please sign up first.",
+          },
+          { status: 404 },
         );
       }
     }
+    // console.log(process.env.EMAIL_USER, "testing");
 
     // Generate 6-digit OTP
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    // const otp = 123456;
+    // console.log(otp);
 
     // Store OTP with 5 minutes expiry
     otpStore.set(email, {
@@ -49,10 +55,15 @@ export async function POST(request) {
 
     // Create email transporter
     const transporter = nodemailer.createTransport({
-      service: 'gmail',
+      service: "gmail",
       auth: {
         user: process.env.EMAIL_USER,
         pass: process.env.EMAIL_PASS,
+      },
+
+      tls: {
+        // Ye line self-signed certificate error ko bypass karegi
+        rejectUnauthorized: false,
       },
     });
 
@@ -60,7 +71,7 @@ export async function POST(request) {
     const mailOptions = {
       from: process.env.EMAIL_USER,
       to: email,
-      subject: '🔐 Admin Login OTP - Secure Access',
+      subject: "🔐 Admin Login OTP - Secure Access",
       html: `
         <!DOCTYPE html>
         <html>
@@ -134,21 +145,21 @@ export async function POST(request) {
     await transporter.sendMail(mailOptions);
 
     return NextResponse.json(
-      { message: 'OTP sent successfully', success: true },
-      { status: 200 }
+      { message: "OTP sent successfully", success: true },
+      { status: 200 },
     );
   } catch (error) {
-    console.error('Error sending OTP:', error);
+    console.error("Error sending OTP:", error);
 
     // FALLBACK FOR DEVELOPMENT: If email fails, still allow login by logging OTP to console
-    console.log('================================================');
-    console.log('⚠️ EMAIL SENDING FAILED (Likely due to missing credentials)');
+    console.log("================================================");
+    console.log("⚠️ EMAIL SENDING FAILED (Likely due to missing credentials)");
     console.log(`🔐 YOUR OTP IS: ${otp}`);
-    console.log('================================================');
+    console.log("================================================");
 
     return NextResponse.json(
-      { message: 'OTP generated (Check Console)', success: true },
-      { status: 200 }
+      { message: "OTP generated (Check Console)", success: true },
+      { status: 200 },
     );
   }
 }
