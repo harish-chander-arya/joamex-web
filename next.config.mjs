@@ -1,15 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
+  // TypeScript aur ESLint ke errors ko build ke waqt ignore karne ke liye
   typescript: {
     ignoreBuildErrors: true,
   },
   eslint: {
     ignoreDuringBuilds: true,
   },
-  // Static export ke waqt suspense errors ko rokne ke liye
+  // Experimental flags ki ab zaroorat nahi hai ya unka naam badal gaya hai
   experimental: {
-    missingSuspenseWithCSRBailout: false,
+    // Agar koi specific experimental feature chahiye ho toh hi yahan likhein
   },
 };
 

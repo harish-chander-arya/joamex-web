@@ -1,11 +1,12 @@
 'use client';
-import { useState } from 'react';
+import { useState, Suspense } from 'react'; // Suspense add kiya
 import { useRouter, useSearchParams } from 'next/navigation';
 import { toast } from 'react-toastify';
 import { Mail, User, Phone, ArrowRight, Home } from 'lucide-react';
 import '../auth.css';
 
-export default function LoginPage() {
+// 1. Saara logic is naye component mein move kar diya
+function LoginContent() {
   const [formData, setFormData] = useState({
     email: '',
     fullName: '',
@@ -33,30 +34,21 @@ export default function LoginPage() {
       const data = await res.json();
 
       if (res.ok && data.user) {
-        console.log('✅ Login successful, user data:', data.user);
-
-        // Save to localStorage
         localStorage.setItem('user', JSON.stringify(data.user));
         window.dispatchEvent(new Event('user-updated'));
-        console.log('💾 User saved to localStorage');
-
         toast.success('Login successful!');
 
-        // Smart redirect
         const callbackUrl = searchParams.get('callbackUrl');
         if (callbackUrl) {
-          console.log('🔀 Redirecting to callback:', callbackUrl);
           router.push(callbackUrl);
           return;
         }
 
-        // Check cart
         const cartData = localStorage.getItem('cart');
         if (cartData) {
           try {
             const cart = JSON.parse(cartData);
             if (cart && cart.length > 0) {
-              console.log('🛒 Cart has items, redirecting to /cart');
               router.push('/cart');
               return;
             }
@@ -64,15 +56,11 @@ export default function LoginPage() {
             console.error('Cart parse error:', e);
           }
         }
-
-        console.log('👤 Redirecting to /profile');
         router.push('/profile');
       } else {
-        console.error('❌ Login failed:', data.message);
         toast.error(data.message || 'Login failed');
       }
     } catch (err) {
-      console.error('❌ Login error:', err);
       toast.error('Something went wrong. Please try again.');
     } finally {
       setLoading(false);
@@ -81,7 +69,6 @@ export default function LoginPage() {
 
   return (
     <div className="auth-page login-split">
-      {/* LEFT SIDE */}
       <div className="login-left">
         <div className="brand-logo" onClick={() => router.push('/')} style={{ cursor: 'pointer' }}>
           <div className="logo-box">
@@ -89,23 +76,12 @@ export default function LoginPage() {
           </div>
           <span>HomeServices</span>
         </div>
-
         <div className="left-content">
           <h1 className="left-title">Find the perfect help for your home.</h1>
-          <p className="left-subtitle">Join thousands of homeowners who trust our marketplace for quality repairs, cleaning, and maintenance.</p>
-
-          <div className="trusted-badge">
-            <div className="avatars">
-              <img src="https://i.pravatar.cc/150?u=1" alt="u1" />
-              <img src="https://i.pravatar.cc/150?u=2" alt="u2" />
-              <img src="https://i.pravatar.cc/150?u=3" alt="u3" />
-            </div>
-            <span className="trusted-text">Trusted by 10k+ homeowners</span>
-          </div>
+          <p className="left-subtitle">Join thousands of homeowners who trust our marketplace for quality repairs.</p>
         </div>
       </div>
 
-      {/* RIGHT SIDE */}
       <div className="login-right">
         <div className="auth-form-card">
           <div className="auth-header">
@@ -164,12 +140,17 @@ export default function LoginPage() {
               {loading ? 'Logging in...' : 'Login / Sign Up'} <ArrowRight size={18} />
             </button>
           </form>
-
-          <p className="auth-footer" style={{ marginTop: '20px', fontSize: '0.85rem', color: '#666' }}>
-            By continuing, you agree to our Terms of Service and Privacy Policy.
-          </p>
         </div>
       </div>
     </div>
+  );
+}
+
+// 2. Main export jo Suspense use karega
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="p-10 text-center">Loading login form...</div>}>
+      <LoginContent />
+    </Suspense>
   );
 }
